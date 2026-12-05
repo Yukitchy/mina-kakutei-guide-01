@@ -1,0 +1,102 @@
+{
+ "pc-a": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 12,
+  "errors": [],
+  "ok": true
+ },
+ "pc-b": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 13,
+  "errors": [],
+  "ok": true
+ },
+ "pc-c": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 12,
+  "errors": [],
+  "ok": true
+ },
+ "pc-d": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 13,
+  "errors": [],
+  "ok": true
+ },
+ "pc-e": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 12,
+  "errors": [],
+  "ok": true
+ },
+ "sp-a": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 12,
+  "errors": [],
+  "ok": true
+ },
+ "sp-b": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 13,
+  "errors": [],
+  "ok": true
+ },
+ "sp-c": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 12,
+  "errors": [],
+  "ok": true
+ },
+ "sp-d": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 13,
+  "errors": [],
+  "ok": true
+ },
+ "sp-e": {
+  "start": "0",
+  "after3": "3",
+  "afterReload": "3",
+  "total": "13",
+  "overflowX": false,
+  "minFont": 12,
+  "errors": [],
+  "ok": true
+ }
+}

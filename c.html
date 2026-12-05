@@ -1,0 +1,56 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg"><script src="data.js"></script><script src="core.js"></script>
+<style>:root{--bg:#fff;--ink:#202020;--sub:#6b6563;--accent:#e5382b;--shadow:#a8271d;--wash:#fde3df;--line:#e6e2e1;--card:#faf8f8;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:16px;line-height:1.75;font-feature-settings:"palt"}
+input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}label{cursor:pointer}h1,h2,h3,p{margin:0}h1{word-break:keep-all}</style>
+<title>確定申告スターターガイド｜案3 計器盤</title>
+<style>
+body{background:#f6f5f4}main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}
+.k{font:700 12px var(--mono);letter-spacing:.1em;color:var(--sub);text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 4px 16px}header h1{font-size:20px;font-weight:900}
+.dash{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.tile{background:#fff;border-radius:16px;padding:18px}
+.ring{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.ring .g{width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--accent) var(--pct),#eeeae9 0);display:grid;place-items:center;transition:.4s}
+.ring .g div{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 26px var(--mono)}
+.ring .g small{font-size:13px}.ring p{font-size:14px;color:var(--sub)}.ring p b{color:var(--ink);font:700 18px var(--mono)}
+.num{font:700 52px/1 var(--mono);margin:12px 0 4px;letter-spacing:-.03em}.num small{font-size:15px;margin-left:4px}.tile.hot .num{color:var(--accent)}
+.tile p.s{font-size:13px;color:var(--sub)}
+.line{background:#fff;border-radius:16px;padding:18px;margin-top:8px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:#eeeae9}
+.tl div{position:relative;padding-right:10px}.tl i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-bottom:10px}
+.tl .hot i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--wash)}
+.tl b{font:700 15px var(--mono);display:block}.tl span{font-size:13px;color:var(--sub);display:block;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;align-items:start}
+.grp{background:#fff;border-radius:16px;padding:18px 18px 8px}
+.grp header{padding:0 0 10px;align-items:center}.grp h2{font-size:16px;font-weight:900}.cnt{font:700 14px var(--mono)}
+.gbar{height:4px;background:#eeeae9;border-radius:2px;margin-bottom:6px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--accent);transition:.4s}
+.it{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 0;border-top:1px solid #f0edec}
+.it .ck{width:20px;height:20px;border-radius:6px;border:1.5px solid #bdb6b4;margin-top:3px;display:grid;place-items:center}
+input:checked+.ck{background:var(--accent);border-color:var(--accent)}input:checked+.ck::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+input:focus-visible+.ck{outline:2px solid var(--ink);outline-offset:2px}
+.it h3{font-size:15px;font-weight:700;line-height:1.5}.it p{font-size:13px;color:var(--sub);line-height:1.6;margin-top:2px}
+[data-checked=true] h3{color:#a29b99}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.sum div{background:#fff;border-radius:16px;padding:18px}.sum b{display:block;font-size:15px;font-weight:900;margin:6px 0 4px}.sum p{font-size:13px;color:var(--sub);line-height:1.65}
+.notes{font-size:12px;color:var(--sub);padding:18px 4px}
+@media(max-width:760px){header{flex-direction:column;gap:2px}.dash{grid-template-columns:1fr 1fr}.dash .ring{grid-column:1/-1}.grid,.sum{grid-template-columns:1fr}
+.tl{grid-template-columns:1fr;gap:14px}.tl::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.tl div{display:grid;grid-template-columns:28px 64px 1fr;align-items:start}.tl i{margin:3px 0 0}
+.num{font-size:44px}}
+</style></head><body><main id="app"></main>
+<script>
+const a=document.getElementById('app');let n=0;
+let h=`<header><h1>${G.title}</h1><span class="k">${G.year}</span></header>
+<div class="dash"><div class="tile ring"><div class="g"><div><span><span data-pct></span><small>%</small></span></div></div><div><p class="k">準備のすすみ具合</p><p><b data-done></b> / <span data-total></span> 項目が済み</p></div></div>
+<div class="tile hot"><p class="k">通し作業まで</p><p class="num">${daysTo(G.meet)}<small>日</small></p><p class="s">12/18〜20</p></div>
+<div class="tile"><p class="k">申告期限まで</p><p class="num">${daysTo(G.deadline)}<small>日</small></p><p class="s">2027/3/15（月）</p></div></div>
+<div class="sum">${G.summary.map((s,i)=>`<div><span class="k">POINT 0${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
+<div class="line"><span class="k">日程</span><div class="tl">${G.schedule.map(s=>`<div class="${s[0].startsWith('12/18')?'hot':''}"><i></i><b>${s[0]}</b><span>${s[2]}</span></div>`).join('')}</div></div>
+<div class="grid">`;
+G.groups.forEach(g=>{h+=`<section class="grp" data-group><header><h2>${g.name}</h2><span class="cnt"><span data-gdone></span>/<span data-gtotal></span></span></header><div class="gbar"><i></i></div><p class="k" style="margin-bottom:4px">${g.due}</p>`+g.items.map(it=>{n++;return `<label class="it" data-item><input type="checkbox" data-k="${g.id}-${n}"><span class="ck"></span><div><h3>${it[0]}</h3><p>${it[1]}</p></div></label>`}).join('')+`</section>`});
+h+=`</div><p class="notes">${G.notes.join('　')}</p>`;a.innerHTML=h;
+document.addEventListener('progress',()=>document.querySelectorAll('.grp').forEach(g=>{const i=g.querySelectorAll('input'),d=[...i].filter(x=>x.checked).length;g.querySelector('.gbar i').style.width=d/i.length*100+'%'}));
+GuideInit();
+</script></body></html>

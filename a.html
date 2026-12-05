@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg"><script src="data.js"></script><script src="core.js"></script>
+<style>:root{--bg:#fff;--ink:#202020;--sub:#6b6563;--accent:#e5382b;--shadow:#a8271d;--wash:#fde3df;--line:#e6e2e1;--card:#faf8f8;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:16px;line-height:1.75;font-feature-settings:"palt"}
+input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}label{cursor:pointer}h1,h2,h3,p{margin:0}h1{word-break:keep-all}</style>
+<title>確定申告スターターガイド｜案1 方眼チェック表</title>
+<style>
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+.mast{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 18px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:end}
+.mast small{font:700 12px var(--mono);letter-spacing:.08em;grid-column:1/-1;display:flex;justify-content:space-between;color:var(--sub)}
+.mast h1{font-size:clamp(28px,7vw,44px);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.left{text-align:right;font:700 13px var(--mono)}.left b{display:block;font-size:40px;line-height:1;color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ink);padding:10px 0;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.bar span{font:700 14px var(--mono)}.cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}.cells i{height:14px;border:1px solid var(--ink)}.cells i.on{background:var(--accent);border-color:var(--accent)}
+h2{font-size:13px;font:700 13px var(--mono);letter-spacing:.1em;display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding:36px 0 8px}
+h2 em{font-style:normal;color:var(--sub)}
+.row{display:grid;grid-template-columns:44px 1fr 32px;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .n{font:700 13px var(--mono);color:var(--sub);padding-top:3px}.row h3{font-size:17px;font-weight:700;line-height:1.5}.row p{font-size:14px;color:var(--sub);margin-top:2px}
+.box{width:26px;height:26px;border:1.5px solid var(--ink);display:grid;place-items:center;margin-top:1px}
+input:checked~.box{background:var(--accent);border-color:var(--accent)}input:checked~.box::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+input:focus-visible~.box{outline:2px solid var(--ink);outline-offset:2px}
+[data-checked=true] h3{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.sum .row{grid-template-columns:44px 1fr}
+.sch{width:100%;border-collapse:collapse;font-size:15px}.sch td{border-bottom:1px solid var(--line);padding:12px 8px 12px 0;vertical-align:top}.sch td:first-child{font:700 14px var(--mono);white-space:nowrap;width:92px}.sch td:last-child{font-size:12px;color:var(--sub);white-space:nowrap;text-align:right}
+.sch tr.hot td:first-child{color:var(--accent)}
+.notes{margin-top:36px;border-top:4px solid var(--ink);padding-top:12px;font-size:13px;color:var(--sub)}
+</style></head><body><main id="app"></main>
+<script>
+const a=document.getElementById('app');let n=0,h='';
+h+=`<header class="mast"><small><span>${G.year}</span><span>FOR ${esc(G.who)}</span></small><h1>${G.title}</h1><div class="left">期限まで<b>${daysTo(G.deadline)}</b>日</div></header>
+<div class="bar"><span><b data-done></b>/<b data-total></b></span><div class="cells" id="cells"></div></div>
+<h2><span>00 先に結論</span></h2><div class="sum">${G.summary.map((s,i)=>`<div class="row"><span class="n">0${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}</div>
+<h2><span>01 日程</span></h2><table class="sch">${G.schedule.map(s=>`<tr class="${s[0].startsWith('12/18')?'hot':''}"><td>${s[0]}</td><td>${s[2]}</td><td>${s[3]}</td></tr>`).join('')}</table>`;
+G.groups.forEach((g,gi)=>{h+=`<section data-group><h2><span>0${gi+2} ${g.name}</span><em>${g.due}　<b data-gdone></b>/<b data-gtotal></b></em></h2>`+g.items.map(it=>{n++;return `<label class="row" data-item><span class="n">${String(n).padStart(2,'0')}</span><div><h3>${it[0]}</h3><p>${it[1]}</p></div><input type="checkbox" data-k="${g.id}-${n}"><span class="box"></span></label>`}).join('')+`</section>`});
+h+=`<div class="notes">${G.notes.join('<br>')}</div>`;a.innerHTML=h;
+document.getElementById('cells').innerHTML='<i></i>'.repeat(n);
+document.addEventListener('progress',e=>document.querySelectorAll('#cells i').forEach((c,i)=>c.classList.toggle('on',i<e.detail.d)));
+GuideInit();
+</script></body></html>

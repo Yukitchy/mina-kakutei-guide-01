@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><!--HEAD--><title>確定申告スターターガイド｜案5 スタンプカード</title>
+<style>
+main{max-width:720px;margin:0 auto;padding:28px 18px 90px}
+.cardx{background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:3px 3px 0 var(--ink);padding:22px}
+.top small{font-size:13px;font-weight:700;color:var(--sub)}.top h1{font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.25;margin:6px 0 16px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.slots i{aspect-ratio:1;border-radius:50%;border:1.5px dashed #c9c1bf;display:grid;place-items:center;font:normal 900 13px "Zen Kaku Gothic New";color:transparent}
+.slots i.on{border:2px solid var(--accent);color:var(--accent);transform:rotate(-8deg)}
+.cap{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:12px}.cap b{color:var(--accent);font-size:18px}
+h2{font-size:20px;font-weight:900;margin:40px 4px 12px;display:flex;align-items:baseline;gap:10px}h2 small{font-size:13px;color:var(--sub);font-weight:700;margin-left:auto}
+.pts{display:grid;gap:10px}.pts .cardx{padding:16px 18px}.pts b{font-weight:900;font-size:17px;display:block}.pts p{font-size:14px;color:#4a4543;margin-top:2px}
+.sch .cardx{padding:6px 18px}.sch div.r{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #ddd6d4}.sch div.r:last-child{border:0}.sch b{font-weight:900}.sch .hot b{color:var(--accent)}
+.its{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:1fr 64px;gap:12px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:3px 3px 0 var(--ink);padding:14px 14px 14px 18px;transition:transform .15s,box-shadow .15s}
+.it:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.it h3{font-size:17px;font-weight:900;line-height:1.5}.it p{font-size:14px;color:var(--sub);line-height:1.6;margin-top:2px}
+.hk{width:64px;height:64px;border-radius:50%;border:1.5px dashed #c9c1bf;display:grid;place-items:center;font-size:12px;color:#a8a09e;font-weight:700}
+input:checked+.hk{border:3px solid var(--accent);color:var(--accent);font-size:22px;font-weight:900;transform:rotate(-8deg);animation:pon .25s ease-out}
+input:focus-visible+.hk{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes pon{from{transform:rotate(-8deg) scale(1.35);opacity:0}}
+[data-checked=true]{background:var(--wash)}
+.foot{font-size:13px;color:var(--sub);margin:36px 4px 0}
+</style></head><body><main id="app"></main>
+<script>
+const a=document.getElementById('app');let n=0;
+let h=`<div class="cardx top"><small>${esc(G.who)}さんの ${G.year}</small><h1>${G.title}</h1><div class="slots" id="slots"></div><p class="cap"><span>済んだらポンと押す</span><span><b data-done></b> / <span data-total></span> こ</span></p></div>
+<h2>まず、ここだけ</h2><div class="pts">${G.summary.map(s=>`<div class="cardx"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
+<h2>日程</h2><div class="sch"><div class="cardx">${G.schedule.map(s=>`<div class="r ${s[0].startsWith('12/18')?'hot':''}"><b>${s[0]}</b><span>${s[2]}</span></div>`).join('')}</div></div>`;
+G.groups.forEach(g=>{h+=`<section data-group><h2>${g.name}<small>${g.due}・<span data-gdone></span>/<span data-gtotal></span></small></h2><div class="its">`+g.items.map(it=>{n++;return `<label class="it" data-item><div><h3>${it[0]}</h3><p>${it[1]}</p></div><input type="checkbox" data-k="${g.id}-${n}"><span class="hk">${'<span class=\"o\">ここ</span>'}</span></label>`}).join('')+`</div></section>`});
+h+=`<p class="foot">${G.notes.join('<br>')}</p>`;a.innerHTML=h;
+document.getElementById('slots').innerHTML='<i>済</i>'.repeat(n);
+document.addEventListener('progress',e=>{document.querySelectorAll('#slots i').forEach((c,i)=>c.classList.toggle('on',i<e.detail.d));document.querySelectorAll('.hk').forEach(k=>k.textContent=k.previousElementSibling.checked?'済':'ここ')});
+GuideInit();
+</script></body></html>

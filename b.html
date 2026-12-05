@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg"><script src="data.js"></script><script src="core.js"></script>
+<style>:root{--bg:#fff;--ink:#202020;--sub:#6b6563;--accent:#e5382b;--shadow:#a8271d;--wash:#fde3df;--line:#e6e2e1;--card:#faf8f8;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:16px;line-height:1.75;font-feature-settings:"palt"}
+input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}label{cursor:pointer}h1,h2,h3,p{margin:0}h1{word-break:keep-all}</style>
+<title>確定申告スターターガイド｜案2 蛍光ペンのノート</title>
+<style>
+body{background:#fff linear-gradient(transparent 31px,#f1ecea 32px) 0 0/100% 32px}
+main{max-width:680px;margin:0 auto;padding:40px 22px 96px;background:linear-gradient(90deg,transparent 0,transparent 14px,#f6c9c3 14px,#f6c9c3 15px,transparent 15px) 0 0/100% 100% no-repeat}
+.hl{background:linear-gradient(transparent 58%,var(--wash) 58%);padding:0 .1em}
+.top{padding-left:12px}.top small{font-size:13px;color:var(--sub);font-weight:700}
+h1{font-size:clamp(30px,8vw,46px);font-weight:900;line-height:1.25;margin:6px 0 18px}
+.prog{position:sticky;top:0;z-index:5;background:#fff;padding:12px 12px 14px;margin:0 -10px 8px;border-radius:0 0 14px 14px}
+.prog p{font-size:14px;font-weight:700;display:flex;justify-content:space-between}.prog p b{color:var(--accent);font-size:20px}
+.pen{height:12px;border-radius:6px;background:#f3efee;overflow:hidden;margin-top:6px}.pen i{display:block;height:100%;width:var(--pct);background:var(--accent);opacity:.85;border-radius:6px;transition:width .4s}
+h2{font-size:22px;font-weight:900;margin:44px 0 10px 12px}h2 small{font-size:13px;font-weight:700;color:var(--accent);margin-left:8px}
+.say{padding-left:12px;font-size:16px}.say li{margin:0 0 14px}.say b{font-weight:900}
+ol.say{padding-left:34px}
+.item{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 12px;margin:2px 0;border-radius:12px}
+.item:hover{background:#fdf6f5}
+.ck{width:26px;height:26px;border:2px solid var(--ink);border-radius:8px;margin-top:2px;display:grid;place-items:center;transition:.2s}
+input:checked+.ck{background:var(--accent);border-color:var(--accent)}input:checked+.ck::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+input:focus-visible+.ck{outline:2px solid var(--accent);outline-offset:2px}
+.item h3{font-size:17px;font-weight:700;line-height:1.55}.item p{font-size:14px;color:var(--sub)}
+[data-checked=true] h3{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+[data-complete=true] h2::after{content:"ぜんぶ済";font-size:12px;color:#fff;background:var(--accent);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:4px}
+.sch{padding-left:12px}.sch div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:6px 0}.sch b{font-weight:900}.sch .hot b,.sch .hot span{background:linear-gradient(transparent 58%,var(--wash) 58%)}
+.foot{margin:40px 0 0 12px;font-size:13px;color:var(--sub)}
+</style></head><body><main id="app"></main>
+<script>
+const a=document.getElementById('app');let n=0;
+let h=`<div class="top"><small>${G.year}　${esc(G.who)}さんへ</small><h1>${G.title}</h1></div>
+<div class="prog"><p><span>準備のすすみ具合</span><span><b data-done></b> / <span data-total></span></span></p><div class="pen"><i></i></div></div>
+<h2>まず、ここだけ</h2><ol class="say">${G.summary.map(s=>`<li><b class="hl">${s[0]}</b><br>${s[1]}</li>`).join('')}</ol>
+<h2>いつ、なにを</h2><div class="sch">${G.schedule.map(s=>`<div class="${s[0].startsWith('12/18')?'hot':''}"><b>${s[0]}</b><span>${s[2]}</span></div>`).join('')}</div>`;
+G.groups.forEach(g=>{h+=`<section data-group><h2>${g.name}<small>${g.due}</small></h2>`+g.items.map(it=>{n++;return `<label class="item" data-item><input type="checkbox" data-k="${g.id}-${n}"><span class="ck"></span><div><h3>${it[0]}</h3><p>${it[1]}</p></div></label>`}).join('')+`</section>`});
+h+=`<p class="foot">${G.notes.join('<br>')}</p>`;a.innerHTML=h;GuideInit();
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><head><!--HEAD--><title>確定申告スターターガイド｜案4 余白メモ</title>
+<style>
+.thin{position:fixed;top:0;left:0;right:0;height:3px;background:#f1edec;z-index:9}.thin i{display:block;height:100%;width:var(--pct);background:var(--accent);transition:.4s}
+main{max-width:920px;margin:0 auto;padding:64px 24px 96px}
+.hero{max-width:600px}.hero small{font-size:13px;color:var(--sub)}.hero h1{font-size:clamp(32px,7vw,52px);font-weight:900;line-height:1.2;letter-spacing:-.01em;margin:10px 0 20px}
+.hero p{font-size:17px;color:#4a4543}
+.stat{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:8px 16px 8px 12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--wash)}
+section{margin-top:72px}h2{font-size:24px;font-weight:900;margin-bottom:8px}.due{font-size:13px;color:var(--sub);margin-bottom:12px}
+.r{display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:40px;padding:16px 0;border-top:1px solid var(--line)}
+.r .m{font-size:14px;color:var(--sub);line-height:1.7;padding-left:14px;border-left:2px solid var(--line)}
+.it{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}.it h3{font-size:18px;font-weight:700;line-height:1.55}
+.st{width:20px;height:20px;border-radius:50%;border:2px solid #cfc8c6;margin-top:5px;transition:.25s}
+input:checked+.st{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--wash)}
+input:focus-visible+.st{outline:2px solid var(--ink);outline-offset:3px}
+[data-checked=true] .m{border-left-color:var(--accent)}[data-checked=true] h3::after{content:"済";font-size:12px;font-weight:700;color:var(--accent);margin-left:8px;vertical-align:2px}
+.sum .r h3{font-size:18px;font-weight:900}.sum .n{font:700 14px var(--mono);color:var(--accent)}
+.sch .r{grid-template-columns:120px minmax(0,480px)}.sch b{font:700 16px var(--mono)}.sch .hot b{color:var(--accent)}
+.notes{margin-top:72px;font-size:13px;color:var(--sub)}
+@media(max-width:760px){main{padding:48px 20px 80px}.r{grid-template-columns:1fr;gap:8px}.r .m{margin-left:38px}.sum .r .m{margin-left:0}.sch .r{grid-template-columns:76px 1fr;gap:10px}}
+</style></head><body><div class="thin"><i></i></div><main id="app"></main>
+<script>
+const a=document.getElementById('app');let n=0;
+let h=`<div class="hero"><small>${G.year}</small><h1>${G.title}</h1><p>${G.summary[0][1]}</p><span class="stat"><span class="dot"></span><span><span data-done></span> / <span data-total></span> 済み　・　期限まで ${daysTo(G.deadline)} 日</span></span></div>
+<section class="sum"><h2>先に結論</h2>${G.summary.map((s,i)=>`<div class="r"><h3><span class="n">${i+1}　</span>${s[0]}</h3><p class="m">${s[1]}</p></div>`).join('')}</section>
+<section class="sch"><h2>日程</h2>${G.schedule.map(s=>`<div class="r ${s[0].startsWith('12/18')?'hot':''}"><b>${s[0]}</b><span>${s[2]}</span></div>`).join('')}</section>`;
+G.groups.forEach(g=>{h+=`<section data-group><h2>${g.name}</h2><p class="due">${g.due}　<span data-gdone></span>/<span data-gtotal></span></p>`+g.items.map(it=>{n++;return `<label class="r" data-item><span class="it"><input type="checkbox" data-k="${g.id}-${n}"><span class="st"></span><h3>${it[0]}</h3></span><span class="m">${it[1]}</span></label>`}).join('')+`</section>`});
+h+=`<p class="notes">${G.notes.join('<br>')}</p>`;a.innerHTML=h;GuideInit();
+</script></body></html>
